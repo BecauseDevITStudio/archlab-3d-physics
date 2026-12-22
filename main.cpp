@@ -11,8 +11,8 @@ enum class PartShape { Block, Beam, Pillar, Slab };
 struct MaterialSpec {
     const char* name;
     Color color;
-    float density;   // масса на 1 м^3
-    float maxLoad;   // какую нагрузку выдерживает до разрушения
+    float density;  
+    float maxLoad;  
 };
 
 static const MaterialSpec MATERIALS[] = {
@@ -147,7 +147,7 @@ void StepStructuralPhysics(std::vector<Part>& parts, float dt, bool quake, float
         p.load = p.mass;
     }
 
-    // Сортируем индексы сверху вниз, чтобы верхние этажи передавали вес нижним опорам
+   
     std::vector<int> order(parts.size());
     std::iota(order.begin(), order.end(), 0);
     std::sort(order.begin(), order.end(), [&](int a, int b) {
@@ -177,7 +177,6 @@ void StepStructuralPhysics(std::vector<Part>& parts, float dt, bool quake, float
         }
     }
 
-    // Проверяем предел прочности каждого элемента
     float quakeMultiplier = quake ? (1.35f + 0.35f * std::fabs(std::sin(timeSec * 14.0f))) : 1.0f;
     for (Part& p : parts) {
         float limit = MATERIALS[p.matIndex].maxLoad;
@@ -189,8 +188,8 @@ void StepStructuralPhysics(std::vector<Part>& parts, float dt, bool quake, float
         }
     }
 
-    // Гравитация и падение на пол или на целые нижние блоки
-    const float gravity = 18.0f;
+   
+    const float grav ity= 18.0f;
     for (size_t i = 0; i < parts.size(); ++i) {
         Part& p = parts[i];
         if (p.anchored) {
@@ -255,7 +254,6 @@ int main() {
         parts.push_back(p);
     };
 
-    // Стартовый стенд: две опоры (левая стеклянная, правая бетонная), балка и тяжёлый блок сверху
     addPart(PartShape::Pillar, {-2.5f, 2.0f, 0.0f}, 4, true); // Glass
     addPart(PartShape::Pillar, { 2.5f, 2.0f, 0.0f}, 0, true); // Concrete
     addPart(PartShape::Beam,   { 0.0f, 4.25f, 0.0f}, 1, false); // Steel
@@ -339,8 +337,7 @@ forward.x /= fLen;
 forward.y /= fLen;
 forward.z /= fLen;
 }
-// Колёсико мыши: приближает/отдаляет выбранный предмет вдоль луча камеры
-// (с зажатым Shift — приближает/отдаляет саму камеру)
+
 float wheel = GetMouseWheelMove();
 if (inViewport && wheel != 0.0f) {
 if (!simRunning && !parts.empty() && !IsKeyDown(KEY_LEFT_SHIFT)) {
@@ -474,7 +471,6 @@ selected = parts.empty() ? 0 : std::min(selected, (int)parts.size() - 1);
 if (UiButton({(float)sw - 68, 11, 54, 34}, "Exit", false, true)) {
 shouldClose = true;
 }
-// Левая панель STRUCTURE TREE
 DrawRectangle(0, (int)topH, (int)leftW, sh - (int)topH - (int)bottomH, Color{27, 30, 38, 255});
 DrawLine((int)leftW, (int)topH, (int)leftW, sh - (int)bottomH, Color{56, 62, 76, 255});
 DrawText("STRUCTURE TREE", 14, (int)topH + 14, 13, Color{150, 158, 174, 255});
@@ -485,7 +481,6 @@ if (UiButton(row, parts[i].name.c_str(), i == selected, parts[i].broken)) {
 selected = i;
 }
 }
-// Правая панель INSPECTOR
 float rx = (float)sw - rightW;
 DrawRectangle((int)rx, (int)topH, (int)rightW, sh - (int)topH - (int)bottomH, Color{27, 30, 38, 255});
 DrawLine((int)rx, (int)topH, (int)rx, sh - (int)bottomH, Color{56, 62, 76, 255});
@@ -533,8 +528,7 @@ DrawText(TextFormat("Load: %.1f t (%.0f%%)%s",
 p.load, p.stress * 100.0f, p.broken ? " BROKEN" : ""),
 (int)px, (int)y, 13,
 p.broken ? Color{255, 84, 84, 255} : Color{134, 239, 172, 255});
-}
-// Нижняя строка статуса
+
 DrawRectangle(0, sh - (int)bottomH, sw, (int)bottomH, Color{24, 27, 34, 255});
 DrawLine(0, sh - (int)bottomH, sw, sh - (int)bottomH, Color{56, 62, 76, 255});
 DrawText(simRunning
