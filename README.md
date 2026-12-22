@@ -1,38 +1,40 @@
 <p align="center">
-  <img src="assets/spinner.svg" width="44" height="44" alt="Loading ring" align="absmiddle" />
+  <img src="assets/spinner.svg" width="44" height="44" alt="ArchLab 3D spinner" align="absmiddle" />
   &nbsp;
   <b>ArchLab 3D — Physics &amp; Structural Test</b>
 </p>
 
-3D-конструктор и симулятор нагрузки конструкций на **C++**. Позволяет собирать опоры, балки и блоки, настраивать их координаты, размеры, угол и материал, а затем запускать тест на прочность с цветовой индикацией перегрузки.
+A lightweight 3D structural constructor and load/collapse physics sandbox written in **C++**. Build pillars, beams, slabs, and blocks, configure their transforms and materials, and run structural stress tests with real-time overload indicators.
 
 <p align="center">
   <img src="assets/demo.gif" width="820" alt="ArchLab 3D Demo" />
 </p>
 
-## Скриншоты
+## Screenshots
 
-| Режим редактора | Тест нагрузки (`TEST RUNNING`) |
+### Editor Mode
+![ArchLab 3D Editor](assets/editor.png)
+
+### Stress Test (`TEST RUNNING`)
+![ArchLab 3D Stress Test](assets/stress-test.png)
+
+## Features
+- **Top Toolbar:** start/stop simulation (`Start` / `Stop`), `Reset`, add primitives (`+Block`, `+Beam`, `+Pillar`, `+Slab`), transform tools (`Move`, `Scale`, `Rotate`), grid snapping (`Snap 0.50`), `Copy`, and `Del`.
+- **Structure Tree (`STRUCTURE TREE`):** quick selection of scene elements (`Pillar_1`, `Pillar_2`, `Beam_3`, `Block_4`).
+- **Inspector (`INSPECTOR`):** edit `Shape`, `Position (m)`, `Dimensions (m)`, `Angle (deg)`, material (e.g., `Steel`), gravity lock (`Anchored OFF (Gravity)`), and monitor `Mass`, `Max` limit, and current `Load`.
+- **Load State Feedback:** green (`OK`), orange (`High Load`), and red (`Broken`), with `Stop` restoring the initial layout.
+
+## Controls
+
+| Action | Input |
 | --- | --- |
-| ![Редактор ArchLab 3D](assets/editor.png) | ![Тест нагрузки ArchLab 3D](assets/stress-test.png) |
+| Orbit Camera | Hold Left Mouse Button + Drag |
+| Select Object | Left Click |
+| Pan Camera | Hold Middle Mouse Button + Drag |
+| Zoom | Mouse Wheel (`Shift` + Wheel for fine zoom) |
 
-## Что уже умеет
-- **Верхняя панель инструментов:** запуск и остановка симуляции (`Start` / `Stop`), сброс (`Reset`), добавление элементов (`+Block`, `+Beam`, `+Pillar`, `+Slab`), режимы `Move`, `Scale`, `Rotate`, привязка к сетке (`Snap 0.50`), копирование (`Copy`) и удаление (`Del`).
-- **Дерево сцены (`STRUCTURE TREE`):** быстрый выбор объектов (`Pillar_1`, `Pillar_2`, `Beam_3`, `Block_4`).
-- **Инспектор (`INSPECTOR`):** настройка формы (`Shape`), позиции `Position (m)`, размеров `Dimensions (m)`, угла `Angle (deg)`, материала (например, `Steel`), режима фиксации (`Anchored OFF (Gravity)`), а также расчёт массы (`Mass`), предела (`Max`) и текущей нагрузки (`Load`).
-- **Индикация нагрузки во время теста:** зелёный (`OK`), оранжевый (`High Load`), красный (`Broken`), а кнопка `Stop` возвращает сцену в исходное состояние.
-
-## Управление
-
-| Действие | Управление |
-| --- | --- |
-| Вращение камеры (`Orbit Camera`) | Зажать ЛКМ и тянуть |
-| Выбор объекта (`Select`) | Клик ЛКМ |
-| Сдвиг камеры (`Move Pan`) | Зажать колёсико мыши |
-| Приближение (`Zoom`) | Прокрутка колёсика (или `Shift` + колёсико для плавного зума) |
-
-## Сборка (Windows / VS Code)
+## Build (Windows / CMake)
 ```bash
-g++ src/*.cpp -o archlab3d.exe -lraylib -lopengl32 -lgdi32 -lwinmm
-./archlab3d.exe
+cmake -B build -G Ninja
+cmake --build build
 ```
